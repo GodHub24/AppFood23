@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AppFood.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#000000">
+
+    <Grid>
+        <Image Source="launch_hero.png"
+               Aspect="AspectFill" />
+
+        <Grid BackgroundColor="#55000000" />
+
+        <VerticalStackLayout Padding="24,48,24,36"
+                             VerticalOptions="End"
+                             Spacing="14">
+            <Label Text="Delvian"
+                   FontSize="38"
+                   FontAttributes="Bold"
+                   TextColor="White" />
+
+            <Label Text="AI recipe assistant"
+                   FontSize="16"
+                   TextColor="#F2F2F2" />
+
+            <Button x:Name="StartButton"
+                    Text="Продолжить"
+                    HeightRequest="56"
+                    Clicked="OnStartClicked"
+                    BackgroundColor="#3C8D2F"
+                    TextColor="White"
+                    CornerRadius="16"
+                    FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

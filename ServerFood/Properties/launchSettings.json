@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "http://0.0.0.0:5032;http://localhost:5032",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "APPFOOD_DB_ENCRYPTION_KEY": "local-dev-db-encryption-key-32chars-minimum-2026",
+        "APPFOOD_JWT_SIGNING_KEY": "local-dev-jwt-signing-key-32chars-minimum-2026"
+      }
+    }
+  }
+}

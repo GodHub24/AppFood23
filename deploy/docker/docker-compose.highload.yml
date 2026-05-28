@@ -1,0 +1,79 @@
+name: appfood-hl
+
+x-api-common: &api-common
+  build:
+    context: ../..
+    dockerfile: ServerFood/Dockerfile
+  image: appfood/serverfood:prod
+  restart: unless-stopped
+  environment:
+    ASPNETCORE_ENVIRONMENT: Production
+    APPFOOD_STORAGE_ROOT: /var/lib/appfood
+    Security__RequireHttps: "true"
+    Security__TrustAllForwardedHeaders: "false"
+    Security__TrustedReverseProxies__0: "${APPFOOD_TRUSTED_PROXY_1:-172.17.0.1}"
+    Security__TrustedReverseProxies__1: "${APPFOOD_TRUSTED_PROXY_2:-172.18.0.1}"
+    Security__TrustedReverseProxies__2: "${APPFOOD_TRUSTED_PROXY_3:-127.0.0.1}"
+    Security__TrustedReverseProxyNetworks__0: "${APPFOOD_TRUSTED_PROXY_NETWORK_1:-}"
+    Secrets__RequireExternalProvider: "true"
+    AllowedHosts: "${APPFOOD_ALLOWED_HOSTS}"
+    Cors__AllowedOrigins__0: "${APPFOOD_CORS_ORIGIN_1}"
+    Cors__AllowedOrigins__1: "${APPFOOD_CORS_ORIGIN_2}"
+    Cors__AllowedOrigins__2: "${APPFOOD_CORS_ORIGIN_3:-https://delvian.ru}"
+    APPFOOD_JWT_KEYRING_JSON_FILE: /run/secrets/appfood_jwt_keyring_json
+    APPFOOD_DB_ENCRYPTION_KEY_FILE: /run/secrets/appfood_db_encryption_key
+    APPFOOD_DB_ENCRYPTION_KEY_PREVIOUS_FILE: "${APPFOOD_DB_ENCRYPTION_KEY_PREVIOUS_FILE:-}"
+    APPFOOD_DB_ENCRYPTION_KEY_PREVIOUS: "${APPFOOD_DB_ENCRYPTION_KEY_PREVIOUS:-}"
+    AI__GigaChat__ChatModel: "${APPFOOD_GIGACHAT_CHAT_MODEL:-GigaChat-Pro}"
+    AI__GigaChat__ImageModel: "${APPFOOD_GIGACHAT_IMAGE_MODEL:-GigaChat}"
+    AI__GigaChat__VisionModel: "${APPFOOD_GIGACHAT_VISION_MODEL:-GigaChat-Pro}"
+    GIGACHAT_CREDENTIALS_FILE: /run/secrets/gigachat_credentials
+  secrets:
+    - source: appfood_jwt_keyring_json
+      target: appfood_jwt_keyring_json
+      uid: "10001"
+      gid: "0"
+      mode: 0444
+    - source: appfood_db_encryption_key
+      target: appfood_db_encryption_key
+      uid: "10001"
+      gid: "0"
+      mode: 0444
+    - source: gigachat_credentials
+      target: gigachat_credentials
+      uid: "10001"
+      gid: "0"
+      mode: 0444
+
+services:
+  appfood-api-1:
+    <<: *api-common
+    ports:
+      - "127.0.0.1:5101:5032"
+    volumes:
+      - appfood-data-shared:/var/lib/appfood
+
+  appfood-api-2:
+    <<: *api-common
+    ports:
+      - "127.0.0.1:5102:5032"
+    volumes:
+      - appfood-data-shared:/var/lib/appfood
+
+  appfood-api-3:
+    <<: *api-common
+    ports:
+      - "127.0.0.1:5103:5032"
+    volumes:
+      - appfood-data-shared:/var/lib/appfood
+
+volumes:
+  appfood-data-shared:
+
+secrets:
+  appfood_jwt_keyring_json:
+    file: ../secrets/appfood_jwt_keyring.json
+  appfood_db_encryption_key:
+    file: ../secrets/appfood_db_encryption_key.txt
+  gigachat_credentials:
+    file: ../secrets/gigachat_api_key.txt

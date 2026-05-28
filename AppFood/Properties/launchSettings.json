@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Windows Machine": {
+      "commandName": "Project",
+      "nativeDebugging": false,
+      "environmentVariables": {
+        "APPFOOD_API_BASE_URL": "http://127.0.0.1:5032/api",
+        "APPFOOD_API_BASE_URLS": "http://127.0.0.1:5032/api",
+        "APPFOOD_INCLUDE_REMOTE_API": "0",
+        "APPFOOD_ALLOW_LOCAL_HTTP": "1"
+      }
+    }
+  }
+}
